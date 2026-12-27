@@ -38,7 +38,16 @@ WASAPI 出力や各種 DSP（出力レート上限、リサンプリング、語
   Copyright (c) 1999-2011 Ross Bencina and Phil Burk（MIT License 相当の条項に基づき利用）
 
 ## 更新履歴
-26.12.27(Ver1.1.0)
+■更新履歴
+2026.12.27(Ver1.1.2)
+- 音量バーの処理を修正しました
+- リスト上のマウス操作を改善しました。
+
+2026.12.27(Ver1.1.1)
+- 一部のレイアウト調整を行いました。
+- 一部ボタンの視認性を向上させました。
+
+2026.12.27(Ver1.1.0)
 - 名称を「Sopola」に変更しました。
 - 表示言語を選択できるようになりました。（英語対応）
 - Windowsの画面端に吸着できるようにしました。
@@ -46,11 +55,10 @@ WASAPI 出力や各種 DSP（出力レート上限、リサンプリング、語
 - 表示内容・順番を統一しました。
 - 再生エンジンの修正
 
-26.12.26(Ver.1.0.1)
+2026.12.26(Ver.1.0.1)
 - 一部ボタンの視認性を向上させました。
 
-26.12.26 (V1.0.0)
-- リリース
+2026.12.25(V1.0.0)：初リリース
 
 -----------------
 　
@@ -91,7 +99,15 @@ This is a portable music player that requires no installation and does not use t
 Copyright (c) 1999-2011 Ross Bencina and Phil Burk (used under terms equivalent to the MIT License)
 
 ## Changelog
-2026.12.27 (Ver. 1.1.0)
+Dec 27, 2026 (Ver 1.1.2)
+- Fixed issues with the volume bar.
+- Improved mouse interaction within lists.
+
+Dec 27, 2026 (Ver 1.1.1)
+- Adjusted certain layout elements.
+- Improved the visibility of some buttons.
+- 
+Dec 27, 2026 (Ver. 1.1.0)
 - Renamed to "Sopola."
 - Added the option to select the display language (English supported).
 - Added a feature to snap the window to the edges of the screen (on Windows).
@@ -99,9 +115,9 @@ Copyright (c) 1999-2011 Ross Bencina and Phil Burk (used under terms equivalent 
 - Standardized the content and order of displayed items.
 - Updated the playback engine.
 
-2026.12.26 (Ver. 1.0.1)
+Dec 26, 2026 (Ver. 1.0.1)
 - Improved the visibility of certain buttons.
 
-2026.12.25 (Ver. 1.0.0)
+Dec 25, 2026 (Ver. 1.0.0)
 - Initial release
 ```[cite: 5, 6, 8, 9, 23]
