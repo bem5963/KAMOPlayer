@@ -1,6 +1,6 @@
 **日本語** | [English](./README_en.md)
 
-# Sopola
+# Sopola ~ Sound Interpolation player ~
 
 **Portable Audio Player for Windows**
 
