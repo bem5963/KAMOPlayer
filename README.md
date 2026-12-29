@@ -1,123 +1,116 @@
-　
-# Sopola　～ Sound interpolation Player ～
+**日本語** | [English](./README_en.md)
 
-「素のまま」も「こだわりの音質調整」も、肩肘張らずに試せるポータブル音楽プレーヤー
+# Sopola
 
-インストール不要・レジストリ不使用のポータブルな音楽プレーヤーです。
-WASAPI 出力や各種 DSP（出力レート上限、リサンプリング、語長削減／ノイズシェーピング、ディザ、リミッター等）を備えつつ、マウス中心のシンプルな操作で扱えます。
+**Portable Audio Player for Windows**
+
+> 「素のまま」も「こだわりの音質調整」も、肩肘張らずに試せるポータブル音楽プレーヤー
+
+Sopola（ソポラ）は、インストール不要・レジストリ不使用で動作する Windows 向けの軽量なローカル音楽プレーヤーです。  
+原音をそのまま出力する **WASAPI 排他モード（ビットパーフェクト再生）** に対応しつつ、リサンプリング・語長削減・ノイズシェーピング・ディザ・リミッターといった各種 DSP 処理も、マウス中心のシンプルな操作で手軽に試せることを目指して作られています[cite: 1, 2, 4, 8]。
+
+---
 
 ## ダウンロード・配置
-- **Releases** から配布アーカイブをダウンロードし、任意のフォルダに展開して実行してください。
-- フォルダ内のファイルのみで動作します（別途インストール不要）。
-- アプリ終了時に同フォルダへ `playlist.txt` / `settings.json` が自動生成されます。
+
+1. [Releases](../../releases) から配布アーカイブをダウンロードします。
+2. 任意のフォルダに展開し、`Sopola.exe` を実行してください（別途インストール不要）。
+3. フォルダ内のファイルのみで動作し、レジストリは使用しません[cite: 7, 8]。
+
+> **配置先のご注意**  
+> 設定やプレイリストは `Sopola.exe` と同じフォルダに保存されます。`Program Files` など書き込みが制限された場所には置かないでください[cite: 3]。
+
+動作中およびアプリ終了時に、同フォルダ内へ以下のファイルが自動生成されます[cite: 2, 7, 8]。
+- `settings.json`：アプリの設定ファイル[cite: 7, 8]
+- `playlist.txt`：終了時のプレイリスト（次回起動時の復元用）[cite: 7, 8]
+- `exclusive_log.txt`：WASAPI 排他モードで開けなかった場合の診断ログ[cite: 2, 3]
+
+---
 
 ## 主な特徴
-- **ポータブル構成**：レジストリ不使用。設定や終了時プレイリストを同フォルダで管理
-- **対応フォーマット**：WAV / WAVE / FLAC / MP3 / AAC / M4A
-- **出力・DSP**：WASAPI 排他／共有モード（BitPerfect 条件あり）、出力レート上限、リサンプリングフィルタ、語長削減／ノイズシェーピング、ディザ、リミッター、チャンネル変換、ノーマライズ
-- **プレイリスト**：`.m3u8`（`#EXTM3U` / `#EXTINF`）/ `.txt` 対応
-- **UI / 補助**：ミニモード、タスクトレイ格納、ローカル HTML ヘルプ（`help/index.html`）
+
+- **身軽なポータブル構成**
+  - インストール不要・レジストリ不使用。フォルダ内だけで完結するため、PC 環境を汚さず利用できます[cite: 7, 8]。
+- **多様なオーディオフォーマット**
+  - `WAV` / `WAVE` / `FLAC` / `MP3` / `AAC` / `M4A` の再生に対応[cite: 4, 7]。
+- **本格的な再生出力と DSP 機能**
+  - **出力**：WASAPI 排他モード（条件を満たすとビットパーフェクト再生）、WASAPI 共有モード、DirectSound[cite: 4, 6]。
+  - **DSP**：出力レート上限設定、リサンプリングフィルタ（SWR 相当・FIR・sinc・補間系など）、語長削減／ノイズシェーピング、ディザ、ReplayGain ノーマライズ（FLAC / MP3 / M4A）、チャンネル変換、リミッター[cite: 1, 4, 6]。
+  - **プリセット・ロック**：用途別の設定プリセットや、再生中の出力・DSP ロック機能を搭載[cite: 2, 4, 6]。
+- **使いやすいプレイリストとローカル完結設計**
+  - 最大 500 曲までのプレイリストに対応し、`.m3u8`（`#EXTM3U` / `#EXTINF`・相対パス対応）および `.txt` 形式の保存・読み込みが可能[cite: 4, 5, 7, 8]。
+  - 曲情報（タグ）とカバー画像はローカルファイルのみを参照します（インターネットからの検索・取得は行いません）[cite: 3, 4, 5]。
+- **普段使いしやすい UI**
+  - ダークモード、日英表示切替、画面端への吸着、ミニモード、タスクトレイ格納に対応[cite: 4, 5, 7, 8]。
+  - オフラインでも確認できるローカル HTML ヘルプ（`help/index.html`）を同梱[cite: 7, 8]。
+
+---
 
 ## 使い方・注意点
-- 基本操作はマウス前提です。詳細はアプリ内の **メニュー → ヘルプ** を参照してください。
-- 出力レート上限・リサンプリング・語長削減の変更は、停止または次曲再生時に反映されます。
-- BitPerfect 有効時はアプリ側の音量操作がバイパスされます。
-- 再生中・一時停止中の曲は保護のため移動や削除ができません。
+
+- **基本操作**：すべてマウス中心の直感的な操作を前提としています（左クリックで選択、ダブルクリックで再生、右クリックでリスト編集メニュー）。詳細はアプリ内の **MENU → ヘルプ** を参照してください[cite: 5, 7, 8]。
+- **設定の反映タイミング**：出力・DSP の変更は、**再生を停止したあとの次の再生**から反映されます（再生中・一時停止中はロックされます）。表示言語・ダークモード・リピートなどは再生中でも変更できます[cite: 2, 6]。
+- **BitPerfect 時の音量**：BitPerfect 有効時は音量が **100% に固定**され、アプリ側の音量調整は無効になります（ミュートは使用可能です）。再生前にアンプやスピーカーの音量にご注意ください[cite: 2, 3]。
+- **リスト保護**：再生中・一時停止中の曲は、保護のため順番変更や削除ができません[cite: 3, 5, 7, 8]。
+
+---
 
 ## 動作環境
-- OS：Windows 10 以降
-- CPU / メモリ / GPU：OS の最低動作条件（GPU を利用した制御は行っていません）
+
+- **OS**：Windows 10 以降[cite: 7, 8]
+- **CPU / メモリ**：OS の最低動作条件に準拠[cite: 7, 8]
+- **GPU**：不使用（GPU を利用した制御は行っていません）[cite: 7, 8]
+
+---
 
 ## 権利・再配布について
-- ソースコードは公開していません。
-- 本アプリおよび同梱のデータ（アイコン・画像素材等）を含む素材類の著作権は作者に帰属します。**無断転載・再配布・販売・改変再配布を禁止します。**
-- 免責事項：本ソフトの利用によって生じた損害について、作者は一切の責任を負いません。サポートや更新は任意で行われ、仕様は予告なく変更される場合があります。
+
+- 本アプリのソースコードは公開していません[cite: 7, 8]。
+- 本アプリおよび同梱データ（アイコン・画像素材等を含む）の著作権は、原則として作者に帰属します[cite: 7, 8]。
+- 無断転載・再配布・販売・改変再配布を禁止します[cite: 7, 8]。
+- **免責事項**：本ソフトの利用によって生じた損害について、作者は一切の責任を負いません。サポートおよび更新は任意で行われ、仕様は予告なく変更される場合があります[cite: 7, 8]。
+
+---
 
 ## クレジット・サードパーティ
+
 - **PortAudio**（https://portaudio.com）  
-  Copyright (c) 1999-2011 Ross Bencina and Phil Burk（MIT License 相当の条項に基づき利用）
+  Copyright (c) 1999–2011 Ross Bencina and Phil Burk  
+  MIT License に基づき利用しています[cite: 7, 8]。
+
+---
 
 ## 更新履歴
-■更新履歴
-2026.12.27(Ver1.1.2)
-- 音量バーの処理を修正しました
-- リスト上のマウス操作を改善しました。
 
-2026.12.27(Ver1.1.1)
-- 一部のレイアウト調整を行いました。
-- 一部ボタンの視認性を向上させました。
+### 2026.12.29 (Ver 1.2.0)
+- 再生エンジンを修正しました[cite: 8]。
+- フィルタの最適化を行いました[cite: 8]。
 
-2026.12.27(Ver1.1.0)
-- 名称を「Sopola」に変更しました。
-- 表示言語を選択できるようになりました。（英語対応）
-- Windowsの画面端に吸着できるようにしました。
-- 多重起動を禁止しました。すでに起動している場合は前面表示されます。
-- 表示内容・順番を統一しました。
-- 再生エンジンの修正
+### 2026.12.27 (Ver 1.1.3)
+- デバイス関係のエラー表示を追加しました[cite: 8]。
+- ノーマライズの表示を一部修正しました[cite: 8]。
+- 移動・削除された曲は一覧に「不明」と表示し、自動送りでは飛ばすようにしました[cite: 5, 8]。
+- リスト全体で最大 500 ファイルまで読み込めるように調整しました[cite: 5, 8]。
+- フィルタの精度を向上させました[cite: 8]。
 
-2026.12.26(Ver.1.0.1)
-- 一部ボタンの視認性を向上させました。
+### 2026.12.27 (Ver 1.1.2)
+- 音量バーの処理を修正しました[cite: 7, 8]。
+- リスト上のマウス操作を改善しました[cite: 7, 8]。
 
-2026.12.25(V1.0.0)：初リリース
+### 2026.12.27 (Ver 1.1.1)
+- 一部のレイアウト調整を行いました[cite: 7, 8]。
+- 一部ボタンの視認性を向上させました[cite: 7, 8]。
 
------------------
-　
-# Sopola　～ Sound interpolation Player ～
+### 2026.12.27 (Ver 1.1.0)
+- 名称を「Sopola」に変更しました[cite: 7, 8]。
+- 表示言語を選択できるようになりました（英語対応）[cite: 7, 8]。
+- Windows の画面端に吸着できるようにしました[cite: 7, 8]。
+- 多重起動を禁止しました（すでに起動している場合は前面表示されます）[cite: 7, 8]。
+- 表示内容・順番を統一しました[cite: 7, 8]。
+- 再生エンジンを修正しました[cite: 7, 8]。
 
+### 2026.12.26 (Ver 1.0.1)
+- 一部ボタンの視認性を向上させました[cite: 7, 8]。
 
-A portable music player that lets you enjoy your music—whether in its original, unadulterated form or with carefully fine-tuned sound—without any complicated setup.
-
-This is a portable music player that requires no installation and does not use the Windows Registry. It offers advanced features like WASAPI output and various DSP options (such as output rate limits, resampling, bit-depth reduction/noise shaping, dithering, and limiters), all while remaining simple to operate primarily via mouse.
-
-## Download and Setup
-- Download the distribution archive from the **Releases** section, extract it to a folder of your choice, and run the application.
-- The program runs using only the files contained within its folder (no separate installation required).
-- Upon exiting the application, `playlist.txt` and `settings.json` files will be automatically generated within the same folder.
-
-## Key Features
-- **Portable Design**: Does not use the Windows Registry; all settings and the current playlist are managed within the application's folder.
-- **Supported Formats**: WAV / WAVE / FLAC / MP3 / AAC / M4A
-- **Output & DSP**: WASAPI Exclusive/Shared modes (supports BitPerfect under specific conditions), output rate limits, resampling filters, bit-depth reduction/noise shaping, dithering, limiters, channel conversion, and normalization.
-- **Playlists**: Supports `.m3u8` (`#EXTM3U` / `#EXTINF`) and `.txt` formats.
-- **UI & Utilities**: Mini-mode, system tray integration, and local HTML-based help (`help/index.html`).
-
-## Usage and Notes
-- The interface is designed primarily for mouse-based operation. For further details, please refer to **Menu → Help** within the application.
-- Changes to output rate limits, resampling, or bit-depth reduction settings will take effect when playback is stopped or when the next track begins.
-- When "BitPerfect" mode is enabled, the application's internal volume control is bypassed.
-- To prevent data issues, files that are currently playing or paused cannot be moved or deleted. ## System Requirements
-- OS: Windows 10 or later
-- CPU / Memory / GPU : Meets the minimum system requirements for the OS (no GPU-accelerated processing is used)
-
-## Rights and Redistribution
-- The source code is not publicly available.
-- Copyright for this application and all included assets (such as icons and image files) belongs to the author. **Unauthorized reproduction, redistribution, sale, or modification and redistribution are strictly prohibited.**
-- Disclaimer: The author assumes no responsibility for any damages arising from the use of this software. Support and updates are provided at the author's discretion, and specifications are subject to change without notice.
-
-## Credits / Third-Party Components
-- **PortAudio** (https://portaudio.com)
-Copyright (c) 1999-2011 Ross Bencina and Phil Burk (used under terms equivalent to the MIT License)
-
-## Changelog
-Dec 27, 2026 (Ver 1.1.2)
-- Fixed issues with the volume bar.
-- Improved mouse interaction within lists.
-
-Dec 27, 2026 (Ver 1.1.1)
-- Adjusted certain layout elements.
-- Improved the visibility of some buttons.
-- 
-Dec 27, 2026 (Ver. 1.1.0)
-- Renamed to "Sopola."
-- Added the option to select the display language (English supported).
-- Added a feature to snap the window to the edges of the screen (on Windows).
-- Prevented multiple instances from running simultaneously; if already running, the existing instance will be brought to the foreground.
-- Standardized the content and order of displayed items.
-- Updated the playback engine.
-
-Dec 26, 2026 (Ver. 1.0.1)
-- Improved the visibility of certain buttons.
-
-Dec 25, 2026 (Ver. 1.0.0)
-- Initial release
-```[cite: 5, 6, 8, 9, 23]
+### 2026.12.25 (Ver 1.0.0)
+- 初リリース[cite: 7, 8]
